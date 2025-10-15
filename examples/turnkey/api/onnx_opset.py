@@ -21,6 +21,8 @@ from turnkeyml.tools.discovery import Discover
 
 
 def main():
+    DEFAULT_CACHE_DIR = "E:\\workspace\\ai\\turnkey_cache"
+
     # Define the argument parser
     parser = argparse.ArgumentParser(
         description="Export a PyTorch model with a specified ONNX opset."
@@ -38,13 +40,13 @@ def main():
     args = parser.parse_args()
 
     path_to_hello_world_script = str(
-        pathlib.Path(__file__).parent.resolve() / "scripts" / "hello_world.py"
+        pathlib.Path(__file__).parent.resolve() / "scripts" / "two_models.py"
     )
 
     # Create a State instance
     # The arguments we pass here let the tools know where to store
     # logs and results on disk
-    state = State(cache_dir=DEFAULT_CACHE_DIR, build_name="onnx_opset_example")
+    state = State(cache_dir=DEFAULT_CACHE_DIR, build_name="two_models_example")
 
     # Manually run the Discover tool as an API
     # This will populate state.result with a PyTorch model instance

@@ -22,7 +22,9 @@ class SmallModel(torch.nn.Module):
 
     def forward(self, x):
         output = self.fc(x)
-        return output
+        # return output
+        # 输出结果必须是和x相关的操作才行，如果使用x无关的操作，则报错,比如[5.00, 6.00, 7.00, 8.00, 9.00]
+        return x
 
 
 # Instantiate model and generate inputs

@@ -16,6 +16,7 @@ from turnkeyml.tools.onnx import ConvertOnnxToFp16
 
 
 def main():
+    DEFAULT_CACHE_DIR = "E:\\workspace\\ai\\turnkey_cache"
     # This is the build name specified in the previous example
     prerequisite_build = "onnx_opset_example"
 
@@ -54,6 +55,8 @@ def main():
     # x is the example input tensor from the onnx_opset_example
     input_size = 9
     x = np.random.rand(input_size).astype(np.float16)
+
+    sess_input = onnx_session.get_outputs()
 
     # Run inference
     out = onnx_session.run([onnx_session.get_outputs()[0].name], {"x": x})

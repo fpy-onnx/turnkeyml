@@ -23,8 +23,10 @@ class SmallModel(torch.nn.Module):
         self.fc = torch.nn.Linear(input_size, output_size)
 
     def forward(self, x):
-        output = self.fc(x)
-        return output
+        y = self.fc(x)  # 使用 y 作为变量名可能有助于生成相应的 ONNX 节点名
+        return {"y": y, "x": x}
+
+
 
 
 # Instantiate model and generate inputs
@@ -33,7 +35,7 @@ output_size = 5
 pytorch_model = SmallModel(input_size, output_size)
 inputs = {"x": torch.rand(input_size)}
 
-pytorch_outputs = pytorch_model(**inputs)
+y = pytorch_model(**inputs)
 
 # Print results
-print(f"pytorch_outputs: {pytorch_outputs}")
+print(f"y: {y}")

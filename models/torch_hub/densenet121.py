@@ -2,6 +2,7 @@
 """
 https://github.com/pytorch/hub/blob/master/pytorch_vision_densenet.md
 """
+import logging
 
 from turnkeyml.parser import parse
 import torch
@@ -15,6 +16,7 @@ pretrained, batch_size, num_channels, width, height = parse(
 )
 
 
+
 # Model and input configurations
 model = torch.hub.load(
     "pytorch/vision:v0.13.1",
@@ -24,6 +26,7 @@ model = torch.hub.load(
 model.eval()
 inputs = {"x": torch.ones([batch_size, num_channels, width, height])}
 
+logging.error("inputs4444444444:%s", inputs)
 
 # Call model
 model(**inputs)
